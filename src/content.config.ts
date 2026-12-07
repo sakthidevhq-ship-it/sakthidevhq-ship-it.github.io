@@ -4,6 +4,14 @@ import { z } from 'astro/zod';
 
 const tags = z.array(z.string()).default([]);
 
+// Optional link to the tweet about a post or note. Shown at the end as a place to reply.
+const tweet = z
+  .url()
+  .refine((url) => /^https:\/\/(www\.)?(x|twitter)\.com\//.test(url), {
+    message: 'tweet must be a link on x.com or twitter.com',
+  })
+  .optional();
+
 // Long-form writing. One file per post in src/content/blog/.
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
@@ -13,6 +21,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags,
+    tweet,
     draft: z.boolean().default(false),
   }),
 });
@@ -24,6 +33,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     tags,
+    tweet,
     draft: z.boolean().default(false),
   }),
 });

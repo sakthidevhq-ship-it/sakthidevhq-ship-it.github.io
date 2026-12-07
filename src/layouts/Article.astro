@@ -19,6 +19,8 @@ interface Props {
   /** Extra bits for the line under the title, such as reading time. */
   meta?: string[];
   headings?: MarkdownHeading[];
+  /** Link to the tweet about this page, if there is one. */
+  tweet?: string;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   tags = [],
   meta = [],
   headings = [],
+  tweet,
 } = Astro.props;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -80,6 +83,14 @@ const showToc = toc.filter((h) => h.depth === 2).length >= 3;
     <div class="prose">
       <slot />
     </div>
+
+    {
+      tweet && (
+        <p class="discuss" data-pagefind-ignore>
+          <a href={tweet}>Discuss this {kind === 'Note' ? 'note' : 'post'} on X</a>
+        </p>
+      )
+    }
   </article>
 
   <footer class="article-foot">

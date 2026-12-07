@@ -30,6 +30,7 @@ const link = (n?: Note) => n && { title: n.data.title, href: noteHref(n) };
   date={note.data.date}
   tags={note.data.tags}
   meta={note.data.draft ? ['draft'] : []}
+  tweet={note.data.tweet}
 >
   <Content />
   <Pager slot="footer" older={link(older)} newer={link(newer)} />

@@ -588,6 +588,11 @@ section + section {
   border-top: 1px solid var(--rule);
 }
 
+.discuss {
+  margin-top: 2.4rem;
+  font-size: 1.05rem;
+}
+
 .article-foot:not(:has(*)) {
   display: none;
 }
@@ -705,6 +710,7 @@ section + section {
 }
 /* Links inside running text: coloured, with a quiet underline that firms up on hover. */
 .prose a,
+.discuss a,
 .intro a,
 .lede a,
 .project .links a,
@@ -714,6 +720,7 @@ section + section {
   text-underline-offset: 0.2em;
 }
 .prose a:hover,
+.discuss a:hover,
 .intro a:hover,
 .lede a:hover,
 .project .links a:hover,

@@ -32,12 +32,19 @@ const kinds = {
       `description: ""  # one or two sentences, shown in lists and share previews`,
       `date: ${date}`,
       `tags: []`,
+      `# tweet: https://x.com/you/status/123  # adds a "Discuss on X" link at the end`,
       `draft: true`,
     ],
   },
   note: {
     dir: 'notes',
-    frontmatter: () => [`title: ${quote(title)}`, `date: ${date}`, `tags: []`, `draft: true`],
+    frontmatter: () => [
+      `title: ${quote(title)}`,
+      `date: ${date}`,
+      `tags: []`,
+      `# tweet: https://x.com/you/status/123  # adds a "Discuss on X" link at the end`,
+      `draft: true`,
+    ],
   },
   project: {
     dir: 'projects',

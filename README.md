@@ -38,6 +38,10 @@ Drafts appear in `npm run dev` and are left out of the published site. Delete th
 | Projects | `src/content/projects/` | Things you build. Set `featured: true` to show one on the home page. |
 | About page | `src/pages/about.md` | Plain Markdown. |
 
+To cite a tweet about a post or note, add `tweet: https://x.com/you/status/…` to its
+header. A “Discuss this post on X” link then appears at the end. Leave it out and
+nothing shows.
+
 The file name becomes the address: `src/content/blog/my-post.md` is published at
 `/blog/my-post/`.
 

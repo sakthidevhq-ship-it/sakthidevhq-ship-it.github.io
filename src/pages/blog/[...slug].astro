@@ -33,6 +33,7 @@ const link = (p?: Post) => p && { title: p.data.title, href: postHref(p) };
   tags={post.data.tags}
   meta={[readingTime(post.body), ...(post.data.draft ? ['draft'] : [])]}
   headings={headings}
+  tweet={post.data.tweet}
 >
   <Content />
   <Pager slot="footer" older={link(older)} newer={link(newer)} />
