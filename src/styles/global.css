@@ -327,13 +327,6 @@ section + section {
 .intro h1 + p {
   margin-top: 1.6rem;
 }
-.intro a {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-}
-.intro a:hover {
-  color: var(--accent);
-}
 
 /* ---------- Lists of posts and notes ---------- */
 
@@ -544,9 +537,6 @@ section + section {
   font-family: var(--font-mono);
   font-size: 0.82rem;
 }
-.project .links a {
-  text-decoration-color: var(--accent);
-}
 .cover {
   display: block;
   border: 1px solid var(--rule);
@@ -713,8 +703,22 @@ section + section {
 .prose .anchor:focus-visible {
   opacity: 1;
 }
-.prose a {
-  text-decoration-color: var(--accent);
+/* Links inside running text: coloured, with a quiet underline that firms up on hover. */
+.prose a,
+.intro a,
+.lede a,
+.project .links a,
+.project-links a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-underline-offset: 0.2em;
+}
+.prose a:hover,
+.intro a:hover,
+.lede a:hover,
+.project .links a:hover,
+.project-links a:hover {
+  text-decoration-color: currentColor;
 }
 .prose strong {
   font-weight: 600;
