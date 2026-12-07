@@ -2,7 +2,6 @@
 title: WebSocket or WebRTC for a browser voice agent
 date: 2026-12-04
 tags: [webrtc, websockets, voice]
-draft: true
 ---
 
 A browser can send microphone audio to a voice agent over a WebSocket or over WebRTC. One starts faster and the other holds up better during the call.

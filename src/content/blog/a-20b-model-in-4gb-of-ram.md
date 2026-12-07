@@ -3,7 +3,6 @@ title: A 20B model in 4 GB of RAM
 description: What limits a mixture-of-experts model that does not fit in memory, measured on a CPU-only ThinkPad with gpt-oss-20b held to 4 GB.
 date: 2026-12-07
 tags: [llm, inference, llama-cpp, performance]
-draft: true
 ---
 
 I want to run DeepSeek V4 Flash on my ThinkPad. The laptop has a Ryzen 5 4600U, 13.7 GB of usable RAM, an NVMe SSD and no GPU. The smallest quantised V4 Flash file is 82.5 GB, so most of the model has to stay on the SSD and be read as each token needs it.

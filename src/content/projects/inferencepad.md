@@ -5,7 +5,6 @@ status: active
 started: 2026-11-20
 stack: [llama.cpp, C++, Python, Linux]
 featured: true
-draft: true
 ---
 
 The goal is DeepSeek V4 Flash on this exact laptop at a usable speed, with no hardware upgrades. Its smallest quantised file is 82.5 GB and the laptop has 13.7 GB of RAM, so most of the model has to live on the SSD and be read as it is needed.

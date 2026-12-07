@@ -2,7 +2,6 @@
 title: The logger was slowing down what it measured
 date: 2026-11-25
 tags: [benchmarking, llama-cpp, linux]
-draft: true
 ---
 
 To see which expert weights were in RAM, I had llama.cpp ask Linux about 72 tensors before every token, with `mincore`. Logging cost between 37 and 184 ms a token, in runs where a token takes about 600 to 750 ms.

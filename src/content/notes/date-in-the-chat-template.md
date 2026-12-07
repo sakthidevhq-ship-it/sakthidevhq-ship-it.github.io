@@ -2,7 +2,6 @@
 title: gpt-oss puts today’s date in every prompt
 date: 2026-12-06
 tags: [llama-cpp, benchmarking]
-draft: true
 ---
 
 The chat template inside the gpt-oss-20b model file writes the current date into every prompt. With temperature 0 and a fixed seed, the same question still gave different text on different days.

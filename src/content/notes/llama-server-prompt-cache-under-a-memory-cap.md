@@ -2,7 +2,6 @@
 title: llama-server keeps every finished prompt in memory
 date: 2026-12-06
 tags: [llama-cpp, memory]
-draft: true
 ---
 
 `llama-server` keeps a copy of each finished prompt in its own memory, up to `--cache-ram`, which defaults to 8192 MiB. It does this even when the request sets `cache_prompt: false`.

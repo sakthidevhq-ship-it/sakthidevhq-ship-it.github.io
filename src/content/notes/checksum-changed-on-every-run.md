@@ -2,7 +2,6 @@
 title: A checksum that changed on every run
 date: 2026-11-22
 tags: [linux, hardware, debugging]
-draft: true
 ---
 
 `sha256sum` of an unchanged 11.6 GB model file gave a different answer each time I ran it on my ThinkPad. None of the answers matched the published checksum.
