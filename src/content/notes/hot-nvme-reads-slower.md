@@ -3,7 +3,6 @@ title: My SSD reads at a quarter of its speed when hot
 date: 2026-12-07
 tags: [hardware, benchmarking]
 tweet: https://x.com/greanPeas2020/status/2129845692470608358
-draft: true
 ---
 
 A benchmark that did the same work as it had eleven days earlier ran at 1.60 tokens a second where it had run at 2.20. It read the same 420 MB from the SSD per token. The drive was just delivering it more slowly: 848 MB/s against 1,293 MB/s.
