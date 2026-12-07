@@ -312,30 +312,27 @@ section + section {
   margin-bottom: clamp(3rem, 8vw, 5.5rem);
 }
 .intro h1 {
-  max-width: 21em;
-  font-size: clamp(2rem, 5.2vw, 3.35rem);
+  font-size: clamp(2.8rem, 9vw, 5rem);
   font-weight: 350;
-  line-height: 1.14;
-  letter-spacing: -0.028em;
-  text-wrap: pretty;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 .intro p {
-  margin-top: 1.6rem;
-  max-width: 34rem;
+  margin-top: 1rem;
+  max-width: 35rem;
   font-size: clamp(1.2rem, 2.6vw, 1.4rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
+.intro h1 + p {
+  margin-top: 1.6rem;
+}
 .intro a {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.14em;
-}
-.intro h1 a {
-  color: var(--accent);
-}
-.intro h1 a:hover {
   color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+.intro a:hover {
+  color: var(--accent);
 }
 
 /* ---------- Lists of posts and notes ---------- */
