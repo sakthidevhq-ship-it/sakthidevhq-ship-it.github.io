@@ -8,7 +8,7 @@ draft: true
 
 I want to run DeepSeek V4 Flash on my ThinkPad. The laptop has a Ryzen 5 4600U, 13.7 GB of usable RAM, an NVMe SSD and no GPU. The smallest quantised V4 Flash file is 82.5 GB, so most of the model has to stay on the SSD and be read as each token needs it.
 
-[ThinkPad Inference](/projects/thinkpad-inference/) is where I measure that. The experiments so far use a stand-in that runs in minutes: gpt-oss-20b at Q4_K_M, an 11.6 GB file, with llama.cpp held to 4 GB of RAM and two cores. This post is what those runs have shown since 20 November.
+[InferencePad](/projects/inferencepad/) is where I measure that. The experiments so far use a stand-in that runs in minutes: gpt-oss-20b at Q4_K_M, an 11.6 GB file, with llama.cpp held to 4 GB of RAM and two cores. This post is what those runs have shown since 20 November.
 
 ## What one token reads
 

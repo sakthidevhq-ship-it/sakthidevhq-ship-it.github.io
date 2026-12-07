@@ -1,5 +1,5 @@
 ---
-title: ThinkPad Inference
+title: InferencePad
 tagline: Running large open-weight LLMs on a CPU-only ThinkPad, measuring where the time goes, and making it faster one change at a time.
 status: active
 started: 2026-11-20
