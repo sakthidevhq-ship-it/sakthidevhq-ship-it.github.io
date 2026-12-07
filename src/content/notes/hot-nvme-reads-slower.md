@@ -2,6 +2,7 @@
 title: My SSD reads at a quarter of its speed when hot
 date: 2026-12-07
 tags: [hardware, benchmarking]
+tweet: https://x.com/greanPeas2020/status/2129845692470608358
 draft: true
 ---
 
