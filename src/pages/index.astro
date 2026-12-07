@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import NoteList from '../components/NoteList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getNotes, getPosts, getProjects } from '../lib/content';
+import { formatDate } from '../lib/dates';
+import { site } from '../site.config';
+
+const posts = await getPosts();
+const notes = await getNotes();
+const projects = await getProjects();
+
+const featured = projects.filter((p) => p.data.featured);
+const building = featured.length > 0 ? featured : projects.slice(0, 1);
+
+const plural = (n: number, word: string) => `${word}${n === 1 ? '' : 's'}`;
+const latest = [
+  ...posts.map((post) => post.data.updated ?? post.data.date),
+  ...notes.map((note) => note.data.date),
+].sort((a, b) => b.getTime() - a.getTime())[0];
+---
+
+<Base wide>
+  <div class="hero">
+    <span class="label">{site.location}</span>
+    <h1>Hey, I’m <em>{site.shortName}</em>.</h1>
+    <p class="intro">{site.intro}</p>
+
+    <div class="statusbar" aria-label="What is on this site">
+      <a href="/blog/"><span class="glyph" aria-hidden="true">✎</span><b>{posts.length}</b> {plural(posts.length, 'post')}</a>
+      <a href="/notes/"><span class="glyph" aria-hidden="true">◇</span><b>{notes.length}</b> {plural(notes.length, 'note')}</a>
+      <a href="/projects/"><span class="glyph" aria-hidden="true">▸</span><b>{projects.length}</b> {plural(projects.length, 'project')}</a>
+      {latest && <span class="item"><span class="glyph" aria-hidden="true">⟳</span>updated {formatDate(latest)}</span>}
+    </div>
+  </div>
+
+  {
+    building.length > 0 && (
+      <section aria-labelledby="building">
+        <div class="section-head">
+          <h2 id="building">Building</h2>
+          <a class="mono" href="/projects/">All projects →</a>
+        </div>
+        <ul class="projects">
+          {building.map((project) => (
+            <li>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <div class="columns">
+    <section aria-labelledby="writing">
+      <div class="section-head">
+        <h2 id="writing">Writing</h2>
+        <a class="mono" href="/blog/">All posts →</a>
+      </div>
+      {posts.length > 0 ? <PostList posts={posts.slice(0, 4)} withYear /> : <p class="empty">Nothing published yet.</p>}
+    </section>
+
+    <section aria-labelledby="notes">
+      <div class="section-head">
+        <h2 id="notes">Notes</h2>
+        <a class="mono" href="/notes/">All notes →</a>
+      </div>
+      {notes.length > 0 ? <NoteList notes={notes.slice(0, 6)} /> : <p class="empty">No notes yet.</p>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .columns {
+    display: grid;
+    gap: clamp(3rem, 7vw, 4.75rem) clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(3rem, 7vw, 4.75rem);
+  }
+  .columns section {
+    margin-top: 0;
+    min-width: 0;
+  }
+  @media (min-width: 58rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

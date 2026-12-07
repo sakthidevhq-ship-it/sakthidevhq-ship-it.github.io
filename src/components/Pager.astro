@@ -1,0 +1,30 @@
+---
+interface Link {
+  title: string;
+  href: string;
+}
+interface Props {
+  older?: Link;
+  newer?: Link;
+}
+const { older, newer } = Astro.props;
+---
+
+{
+  (older || newer) && (
+    <nav class="pager" aria-label="More to read">
+      {older && (
+        <a class="prev" href={older.href}>
+          <span class="label">← Older</span>
+          <strong>{older.title}</strong>
+        </a>
+      )}
+      {newer && (
+        <a class="next" href={newer.href}>
+          <span class="label">Newer →</span>
+          <strong>{newer.title}</strong>
+        </a>
+      )}
+    </nav>
+  )
+}

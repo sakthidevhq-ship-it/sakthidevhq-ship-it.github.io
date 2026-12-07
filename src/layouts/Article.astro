@@ -1,0 +1,100 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import Tags from '../components/Tags.astro';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Shown under the title as an opening line. */
+  standfirst?: string;
+  /** The section this belongs to, linked above the title. */
+  section: { label: string; href: string };
+  /** What search results call this kind of page. */
+  kind: string;
+  date?: Date;
+  updated?: Date;
+  tags?: readonly string[];
+  /** Extra bits for the line under the title, such as reading time. */
+  meta?: string[];
+  headings?: MarkdownHeading[];
+}
+
+const {
+  title,
+  description,
+  standfirst,
+  section,
+  kind,
+  date,
+  updated,
+  tags = [],
+  meta = [],
+  headings = [],
+} = Astro.props;
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = toc.filter((h) => h.depth === 2).length >= 3;
+---
+
+<Base
+  title={title}
+  description={description ?? standfirst}
+  article={date ? { published: date, updated, tags: [...tags] } : undefined}
+>
+  <article class:list={{ 'with-toc': showToc }} data-pagefind-body>
+    <header class="article-head">
+      <span class="label" data-pagefind-ignore><a href={section.href}>← {section.label}</a></span>
+      <h1>{title}</h1>
+      {standfirst && <p class="standfirst">{standfirst}</p>}
+      <div class="article-meta mono" data-pagefind-ignore>
+        <slot name="meta-start" />
+        {date && <time datetime={isoDate(date)}>{formatDate(date)}</time>}
+        {updated && <span>updated {formatDate(updated)}</span>}
+        {meta.map((item) => <span>{item}</span>)}
+        <Tags tags={tags} />
+      </div>
+      <span hidden data-pagefind-meta={`kind:${kind}`}></span>
+    </header>
+
+    {
+      showToc && (
+        <aside class="toc" data-pagefind-ignore>
+          <nav aria-label="On this page">
+            <span class="label">On this page</span>
+            <ol>
+              {toc.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )
+    }
+
+    <slot name="before" />
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <footer class="article-foot">
+    <slot name="footer" />
+  </footer>
+</Base>
+
+<script is:inline>
+  // Give each heading a link to itself, so a section can be shared.
+  for (const heading of document.querySelectorAll('.prose :is(h2, h3, h4)[id]')) {
+    const link = document.createElement('a');
+    link.className = 'anchor';
+    link.href = `#${heading.id}`;
+    link.textContent = '#';
+    link.setAttribute('aria-label', `Link to “${heading.textContent}”`);
+    heading.append(link);
+  }
+</script>

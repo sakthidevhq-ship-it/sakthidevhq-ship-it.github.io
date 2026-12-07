@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTags } from '../../lib/content';
+
+const tags = await getTags();
+---
+
+<Base title="Tags" description="Every topic used across the blog and notes.">
+  <header class="page-head">
+    <h1>Tags</h1>
+    <p class="lede">Every topic used across the blog and notes.</p>
+  </header>
+
+  {tags.length === 0 && <p class="empty">No tags yet.</p>}
+  <ul class="tag-cloud">
+    {
+      tags.map((tag) => (
+        <li>
+          <a href={`/tags/${tag.slug}/`}>
+            {tag.label} <small>{tag.items.length}</small>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

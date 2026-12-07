@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { projectHref, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { title, tagline, status, started, stack, repo, url, cover, coverAlt } = project.data;
+const href = projectHref(project);
+---
+
+<article class:list={['project', { 'has-cover': cover }]}>
+  <div>
+    <span class="status" data-status={status}>{status} · since {started.getUTCFullYear()}</span>
+    <h3><a href={href}>{title}</a></h3>
+    <p class="tagline">{tagline}</p>
+    {
+      stack.length > 0 && (
+        <ul class="facts mono" aria-label="Built with">
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+    <p class="links">
+      <a href={href}>Read more</a>
+      {repo && <a href={repo}>Source</a>}
+      {url && <a href={url}>Visit</a>}
+    </p>
+  </div>
+  {
+    cover && (
+      <a class="cover" href={href} tabindex="-1" aria-hidden="true">
+        <Image src={cover} alt={coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width: 52rem) 32rem, 100vw" />
+      </a>
+    )
+  }
+</article>

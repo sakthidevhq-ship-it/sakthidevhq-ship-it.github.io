@@ -1,0 +1,26 @@
+---
+import Tags from './Tags.astro';
+import { noteHref, type Note } from '../lib/content';
+import { formatDay, isoDate } from '../lib/dates';
+
+interface Props {
+  notes: Note[];
+}
+const { notes } = Astro.props;
+---
+
+<ul class="entries compact">
+  {
+    notes.map((note) => (
+      <li>
+        <time datetime={isoDate(note.data.date)}>{formatDay(note.data.date)}</time>
+        <div class="body">
+          <a class="title" href={noteHref(note)}>
+            {note.data.title}
+          </a>
+          <Tags tags={note.data.tags} />
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Things I am building or have built." wide>
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="lede">Things I am building or have built, with what each one does and how it works.</p>
+  </header>
+
+  {projects.length === 0 && <p class="empty">Nothing here yet.</p>}
+  <ul class="projects">
+    {
+      projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+</Base>

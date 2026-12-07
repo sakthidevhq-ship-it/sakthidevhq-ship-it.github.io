@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getProjects, type Project } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, tagline, status, started, stack, repo, url, cover, coverAlt } = project.data;
+const { Content, headings } = await render(project);
+---
+
+<Article
+  title={title}
+  standfirst={tagline}
+  section={{ label: 'Projects', href: '/projects/' }}
+  kind="Project"
+  meta={stack}
+  headings={headings}
+>
+  <span slot="meta-start" class="status" data-status={status}>
+    {status} · since {started.getUTCFullYear()}
+  </span>
+
+  <Fragment slot="before">
+    <p class="project-links">
+      {repo && <a href={repo}>Source on GitHub ↗</a>}
+      {url && <a href={url}>Visit ↗</a>}
+    </p>
+    {
+      cover && (
+        <figure class="cover project-cover">
+          <Image src={cover} alt={coverAlt ?? ''} widths={[640, 960, 1400]} sizes="(min-width: 46rem) 42rem, 100vw" loading="eager" />
+        </figure>
+      )
+    }
+  </Fragment>
+
+  <Content />
+
+  <a slot="footer" class="mono" href="/projects/">← All projects</a>
+</Article>
+
+<style>
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+  }
+  .project-links:not(:has(a)) {
+    display: none;
+  }
+  .project-links a {
+    text-decoration-color: var(--accent);
+  }
+  .project-cover {
+    margin: 0 0 2.5rem;
+  }
+</style>

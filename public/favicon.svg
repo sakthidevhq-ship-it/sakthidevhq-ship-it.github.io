@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #1c1a16 }
+    .s { fill: #f6f3ec }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ebe6da }
+      .s { fill: #13120f }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <text class="s" x="13" y="47" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="500">S</text>
+  <circle cx="48" cy="43.5" r="4.5" fill="#e8622a"/>
+</svg>

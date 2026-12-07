@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTags, noteHref, postHref, type Tagged } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const tags = await getTags();
+  return tags.map((tag) => ({ params: { tag: tag.slug }, props: tag }));
+}
+
+interface Props {
+  label: string;
+  items: Tagged[];
+}
+
+const { label, items } = Astro.props;
+const href = (item: Tagged) => (item.kind === 'post' ? postHref(item.entry) : noteHref(item.entry));
+---
+
+<Base title={`#${label}`} description={`Posts and notes tagged ${label}.`}>
+  <header class="page-head">
+    <span class="label"><a href="/tags/">← Tags</a></span>
+    <h1>#{label}</h1>
+  </header>
+
+  <ul class="entries compact">
+    {
+      items.map((item) => (
+        <li>
+          <time datetime={isoDate(item.entry.data.date)}>{formatDate(item.entry.data.date)}</time>
+          <div class="body">
+            <a class="title" href={href(item)}>
+              {item.entry.data.title}
+            </a>
+            <span class="mono">{item.kind}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .entries > li {
+    grid-template-columns: 6.6rem 1fr;
+  }
+</style>

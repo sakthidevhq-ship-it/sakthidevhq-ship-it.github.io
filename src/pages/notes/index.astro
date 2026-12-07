@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getNotes, type Note } from '../../lib/content';
+
+const notes = await getNotes();
+
+const byYear = new Map<number, Note[]>();
+for (const note of notes) {
+  const year = note.data.date.getUTCFullYear();
+  byYear.set(year, [...(byYear.get(year) ?? []), note]);
+}
+---
+
+<Base title="Notes" description="Short working notes: one finding, measurement or trick at a time.">
+  <header class="page-head">
+    <h1>Notes</h1>
+    <p class="lede">Short working notes. One finding, measurement or trick at a time, written down while it is fresh.</p>
+  </header>
+
+  {notes.length === 0 && <p class="empty">No notes yet.</p>}
+  {
+    [...byYear].map(([year, group]) => (
+      <section class="year-group" aria-label={String(year)}>
+        <h2>{year}</h2>
+        <NoteList notes={group} />
+      </section>
+    ))
+  }
+</Base>

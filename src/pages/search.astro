@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Search" description="Search every post, note and project on this site." noindex>
+  <header class="page-head">
+    <h1 class="visually-hidden">Search</h1>
+    <label class="search-field">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.75" cy="8.75" r="5.25"></circle>
+        <path d="m13 13 4 4"></path>
+      </svg>
+      <span class="visually-hidden">Search posts, notes and projects</span>
+      <input id="q" type="search" name="q" placeholder="Search posts, notes, projects" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
+    </label>
+    <p class="search-status mono" id="status" role="status"></p>
+  </header>
+
+  <ol class="search-results" id="results"></ol>
+</Base>
+
+<script is:inline type="module">
+  const input = document.getElementById('q');
+  const status = document.getElementById('status');
+  const list = document.getElementById('results');
+
+  // The search index is written into the built site by Pagefind, so it only
+  // exists after `npm run build`.
+  let pagefind;
+  try {
+    pagefind = await import('/pagefind/pagefind.js');
+    await pagefind.options({ excerptLength: 28 });
+    pagefind.init();
+  } catch {
+    status.textContent = 'Search works on the built site. Run `npm run build`, then `npm run preview`.';
+  }
+
+  let latest = 0;
+
+  async function run(query) {
+    const ticket = ++latest;
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+
+    if (!pagefind) return;
+    if (!query) {
+      list.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+
+    const search = await pagefind.debouncedSearch(query, {}, 120);
+    if (!search || ticket !== latest) return;
+
+    const results = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+    if (ticket !== latest) return;
+
+    const count = search.results.length;
+    status.textContent = count === 0 ? `Nothing found for “${query}”.` : `${count} ${count === 1 ? 'result' : 'results'}`;
+
+    list.replaceChildren(
+      ...results.map((result) => {
+        const item = document.createElement('li');
+
+        const link = document.createElement('a');
+        link.className = 'title';
+        link.href = result.url;
+        link.textContent = result.meta.title ?? result.url;
+        item.append(link);
+
+        if (result.meta.kind) {
+          const kind = document.createElement('span');
+          kind.className = 'kind mono';
+          kind.textContent = result.meta.kind.toLowerCase();
+          item.append(kind);
+        }
+
+        // Pagefind escapes the page text and adds only <mark> around matches.
+        const excerpt = document.createElement('p');
+        excerpt.innerHTML = result.excerpt;
+        item.append(excerpt);
+
+        return item;
+      }),
+    );
+  }
+
+  input.addEventListener('input', () => run(input.value.trim()));
+
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) {
+    input.value = initial;
+    run(initial.trim());
+  }
+</script>

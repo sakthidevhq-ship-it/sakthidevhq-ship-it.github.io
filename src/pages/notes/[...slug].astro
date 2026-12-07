@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import Pager from '../../components/Pager.astro';
+import { getNotes, noteHref, type Note } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note, i) => ({
+    params: { slug: note.id },
+    props: { note, newer: notes[i - 1], older: notes[i + 1] },
+  }));
+}
+
+interface Props {
+  note: Note;
+  newer?: Note;
+  older?: Note;
+}
+
+const { note, newer, older } = Astro.props;
+const { Content } = await render(note);
+const link = (n?: Note) => n && { title: n.data.title, href: noteHref(n) };
+---
+
+<Article
+  title={note.data.title}
+  section={{ label: 'Notes', href: '/notes/' }}
+  kind="Note"
+  date={note.data.date}
+  tags={note.data.tags}
+  meta={note.data.draft ? ['draft'] : []}
+>
+  <Content />
+  <Pager slot="footer" older={link(older)} newer={link(newer)} />
+</Article>

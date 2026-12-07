@@ -1,0 +1,29 @@
+---
+import { postHref, type Post } from '../lib/content';
+import { formatDay, formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  posts: Post[];
+  /** Show the year with each date, for lists that span more than one year. */
+  withYear?: boolean;
+}
+const { posts, withYear = false } = Astro.props;
+---
+
+<ul class="entries">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={isoDate(post.data.date)}>
+          {withYear ? formatDate(post.data.date) : formatDay(post.data.date)}
+        </time>
+        <div>
+          <a class="title" href={postHref(post)}>
+            {post.data.title}
+          </a>
+          <p class="summary">{post.data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
