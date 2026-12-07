@@ -10,6 +10,8 @@ const site = process.env.SITE_URL ?? 'https://example.com';
 export default defineConfig({
   site,
   trailingSlash: 'always',
+  // 4321, Astro's usual port, is taken by another app on this machine.
+  server: { port: 4747, host: '127.0.0.1' },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/search/') })],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   fonts: [

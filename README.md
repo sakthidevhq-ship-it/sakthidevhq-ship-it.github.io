@@ -8,7 +8,7 @@ Markdown file, and the build turns them into plain HTML.
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321, reloads as you type, shows drafts
+npm run dev        # http://localhost:4747, reloads as you type, shows drafts
 ```
 
 ```bash
