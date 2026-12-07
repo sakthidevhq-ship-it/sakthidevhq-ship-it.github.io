@@ -47,8 +47,8 @@ resized and compressed during the build.
 
 ## Make it yours
 
-- `src/site.config.ts` holds your name, the home page introduction, the menu and
-  the links in the footer.
+- `src/site.config.ts` holds your name, the menu and the links in the footer.
+- The introduction on the home page is at the top of `src/pages/index.astro`.
 - `src/styles/global.css` starts with the colours and fonts. Both light and dark
   values sit on the same line.
 - `public/og.png` is the picture shown when a link is shared. Change the text in

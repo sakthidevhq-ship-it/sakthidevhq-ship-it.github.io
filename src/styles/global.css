@@ -186,10 +186,6 @@ main {
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.site-name i {
-  color: var(--accent);
-  font-style: normal;
-}
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -312,65 +308,21 @@ section + section {
 
 /* ---------- Home ---------- */
 
-.hero {
-  margin-bottom: clamp(3rem, 8vw, 5.5rem);
+.intro {
+  margin-bottom: clamp(2.75rem, 7vw, 4.5rem);
+  max-width: 37rem;
 }
-.hero h1 {
+.intro h1 {
+  font-size: clamp(1.85rem, 5vw, 2.35rem);
+  letter-spacing: -0.018em;
+}
+.intro p {
   margin-top: 1rem;
-  font-size: clamp(2.9rem, 9.5vw, 5.4rem);
-  font-weight: 350;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: 1.25rem;
+  line-height: 1.55;
 }
-.hero h1 em {
-  font-weight: 350;
-  color: var(--accent);
-}
-.hero .intro {
-  margin-top: 1.5rem;
-  max-width: 35rem;
-  font-size: clamp(1.2rem, 2.6vw, 1.4rem);
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-/* The strip of live counts, set like a menu bar readout. */
-.statusbar {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 2rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1;
-  color: var(--muted);
-  overflow: hidden;
-}
-.statusbar a,
-.statusbar span.item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.62rem 0.95rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.statusbar a:hover {
-  background: var(--accent-wash);
-  color: var(--ink);
-}
-.statusbar b {
-  font-weight: 500;
-  color: var(--ink);
-}
-.statusbar .glyph {
-  color: var(--accent);
-}
-.statusbar > * + * {
-  border-left: 1px solid var(--rule);
+.intro a {
+  text-decoration-color: var(--accent);
 }
 
 /* ---------- Lists of posts and notes ---------- */
@@ -940,16 +892,6 @@ section + section {
   .entries.compact > li {
     grid-template-columns: 3.9rem 1fr;
     column-gap: 0.9rem;
-  }
-  .statusbar {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    border-radius: 14px;
-  }
-  .statusbar span.item {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid var(--rule);
   }
   .pager {
     grid-template-columns: 1fr;

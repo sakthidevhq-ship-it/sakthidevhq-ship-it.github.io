@@ -4,8 +4,6 @@ import PostList from '../components/PostList.astro';
 import NoteList from '../components/NoteList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getNotes, getPosts, getProjects } from '../lib/content';
-import { formatDate } from '../lib/dates';
-import { site } from '../site.config';
 
 const posts = await getPosts();
 const notes = await getNotes();
@@ -13,33 +11,20 @@ const projects = await getProjects();
 
 const featured = projects.filter((p) => p.data.featured);
 const building = featured.length > 0 ? featured : projects.slice(0, 1);
-
-const plural = (n: number, word: string) => `${word}${n === 1 ? '' : 's'}`;
-const latest = [
-  ...posts.map((post) => post.data.updated ?? post.data.date),
-  ...notes.map((note) => note.data.date),
-].sort((a, b) => b.getTime() - a.getTime())[0];
 ---
 
 <Base wide>
-  <div class="hero">
-    <span class="label">{site.location}</span>
-    <h1>Hey, I’m <em>{site.shortName}</em>.</h1>
-    <p class="intro">{site.intro}</p>
-
-    <div class="statusbar" aria-label="What is on this site">
-      <a href="/blog/"><span class="glyph" aria-hidden="true">✎</span><b>{posts.length}</b> {plural(posts.length, 'post')}</a>
-      <a href="/notes/"><span class="glyph" aria-hidden="true">◇</span><b>{notes.length}</b> {plural(notes.length, 'note')}</a>
-      <a href="/projects/"><span class="glyph" aria-hidden="true">▸</span><b>{projects.length}</b> {plural(projects.length, 'project')}</a>
-      {latest && <span class="item"><span class="glyph" aria-hidden="true">⟳</span>updated {formatDate(latest)}</span>}
-    </div>
+  <div class="intro">
+    <h1>Hi, I’m Sakthi.</h1>
+    <p>I work at SquadStack in Noida. Outside work I’ve been building <a href="/projects/claude-usage-bar/">Claude Usage Bar</a>, a Mac menu bar app that keeps an eye on my Claude Code sessions.</p>
+    <p>I write things up as I go. The long ones are <a href="/blog/">posts</a>, the short ones are <a href="/notes/">notes</a>.</p>
   </div>
 
   {
     building.length > 0 && (
       <section aria-labelledby="building">
         <div class="section-head">
-          <h2 id="building">Building</h2>
+          <h2 id="building">Projects</h2>
           <a class="mono" href="/projects/">All projects →</a>
         </div>
         <ul class="projects">
@@ -56,7 +41,7 @@ const latest = [
   <div class="columns">
     <section aria-labelledby="writing">
       <div class="section-head">
-        <h2 id="writing">Writing</h2>
+        <h2 id="writing">Posts</h2>
         <a class="mono" href="/blog/">All posts →</a>
       </div>
       {posts.length > 0 ? <PostList posts={posts.slice(0, 4)} withYear /> : <p class="empty">Nothing published yet.</p>}
