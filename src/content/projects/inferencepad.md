@@ -4,6 +4,7 @@ tagline: Running large open-weight LLMs on a CPU-only ThinkPad, measuring where 
 status: active
 started: 2026-11-20
 stack: [llama.cpp, C++, Python, Linux]
+repo: https://github.com/sakthidevhq-ship-it/inferencepad
 featured: true
 ---
 
